@@ -31,6 +31,12 @@ def main() -> None:
     # itself must be world-readable. Never chmod /output: the
     # directory is owned by root in the sandbox and that fails.
     os.chmod(OUTPUT_PATH, 0o644)
+    # Read it back and confirm the file holds exactly the line, so a
+    # partial write can never pass silently.
+    with open(OUTPUT_PATH, encoding="utf-8", newline="") as handle:
+        written = handle.read()
+    if written != EXCUSE:
+        raise SystemExit("entry.txt does not match the excuse")
 
 
 if __name__ == "__main__":
